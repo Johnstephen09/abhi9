@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Theme Switch Demo</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --fg: #e6eef8;
+            --accent: #7c5cff;
+        }
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --fg: #0b0f19;
+            --accent: #5b21b6;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            gap: 1rem;
+            flex-direction: column;
+        }
+        .theme-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .5rem 1rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            color: var(--fg);
+            border: 1px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+            user-select: none;
+        }
+        .theme-switch i {
+            display:inline-block;
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Theme Switch Demo</h1>
+        <button id="themeSwitch" class="theme-switch" aria-label="Toggle theme">
+            <i id="themeIcon">🌙</i>
+            <span id="themeLabel">Toggle theme</span>
+        </button>
+    </div>
+
+    <script>
+        (function () {
+            const themeSwitch = document.getElementById('themeSwitch');
+            const icon = document.getElementById('themeIcon');
+            const html = document.documentElement;
+
+            function updateIcon(theme) {
+                if (theme === 'light') {
+                    icon.textContent = '☀️';
+                } else {
+                    icon.textContent = '🌙';
+                }
+            }
+
+            // Apply saved user preference if present
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                html.setAttribute('data-theme', saved);
+                updateIcon(saved);
+            } else {
+                // default is dark (already set on <html>)
+                updateIcon(html.getAttribute('data-theme') || 'dark');
+            }
+
+            themeSwitch.addEventListener('click', function () {
+                const current = html.getAttribute('data-theme') || 'dark';
+                const next = current === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                updateIcon(next);
+            });
+        })();
+    </script>
+</body>
+</html>
