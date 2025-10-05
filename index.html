@@ -1,97 +1,487 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Theme Switch Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Kundarapu | Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
     <style>
-        :root {
-            --bg: #0b0f19;
-            --fg: #e6eef8;
-            --accent: #7c5cff;
-        }
-        [data-theme="light"] {
-            --bg: #ffffff;
-            --fg: #0b0f19;
-            --accent: #5b21b6;
-        }
-        html, body {
-            height: 100%;
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            background: var(--bg);
-            color: var(--fg);
-            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
         }
+
+        :root {
+            --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --primary: #64ffda;
+            --secondary: #0a192f;
+            --text: #ccd6f6;
+            --text-secondary: #8892b0;
+            --bg: #0a192f;
+            --bg-secondary: #112240;
+            --nav-height: 100px;
+            --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        [data-theme="light"] {
+            --primary: #007acc;
+            --secondary: #e2e8f0;
+            --text: #1a202c;
+            --text-secondary: #4a5568;
+            --bg: #ffffff;
+            --bg-secondary: #f7fafc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 62.5%;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-family: var(--font-sans);
+            font-size: 1.6rem;
+            transition: var(--transition);
+        }
+
+        ::selection {
+            background-color: var(--primary);
+            color: var(--bg);
+        }
+
         .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .theme-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 2.4rem;
+            cursor: pointer;
+            padding: 1rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-switch:hover {
+            transform: rotate(45deg);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            height: var(--nav-height);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: var(--nav-height);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0;
+        }
+
+        .hero-greeting {
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .hero-description {
+            max-width: 540px;
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+        }
+
+        .inline-link {
+            color: var(--primary);
+            text-decoration: none;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .inline-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--primary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: var(--transition);
+        }
+
+        .inline-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--section-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 100px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100vh;
-            gap: 1rem;
-            flex-direction: column;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        .theme-switch {
-            display: inline-flex;
-            align-items: center;
-            gap: .5rem;
-            padding: .5rem 1rem;
-            border-radius: 999px;
-            background: rgba(255,255,255,0.04);
-            color: var(--fg);
-            border: 1px solid rgba(255,255,255,0.06);
-            cursor: pointer;
-            user-select: none;
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
         }
-        .theme-switch i {
-            display:inline-block;
-            width: 18px;
-            height: 18px;
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--section-bg);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Theme Switch Demo</h1>
-        <button id="themeSwitch" class="theme-switch" aria-label="Toggle theme">
-            <i id="themeIcon">🌙</i>
-            <span id="themeLabel">Toggle theme</span>
-        </button>
-    </div>
+    <button class="theme-switch" id="theme-switch" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <p class="hero-greeting">Hi, my name is</p>
+                <h1 class="hero-title">Abhishek Kundarapu.</h1>
+                <h2 class="hero-subtitle">I build things for the web.</h2>
+                <p class="hero-description">
+                    I'm a web developer specializing in building exceptional digital experiences. 
+                    Currently, I'm focused on learning and building accessible, human-centered products 
+                    while pursuing my degree at <a href="#" class="inline-link">Pragati Mahavidyalaya</a>.
+                </p>
+                <div class="hero-cta">
+                    <a href="#work" class="cta-button">Check out my work</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+            </div>
+            <div class="about-content">
+                <p>I am currently pursuing my Degree at Pragati Mahavidyalaya in Hyderabad. As a web development enthusiast, I've been honing my skills through dedicated learning and practical projects. My journey in web development started with guidance from John Stephen, and I've been continuously expanding my knowledge in various technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-python skill-icon"></i>
+                    <h3>Python</h3>
+                    <p>Proficient in Python programming fundamentals and basic applications</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-html5 skill-icon"></i>
+                    <h3>HTML5</h3>
+                    <p>Strong foundation in modern HTML5 and semantic markup</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt skill-icon"></i>
+                    <h3>CSS3</h3>
+                    <p>Skilled in creating responsive and attractive designs</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js skill-icon"></i>
+                    <h3>JavaScript</h3>
+                    <p>Understanding of core JavaScript concepts and DOM manipulation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/abhishek-kundarapu-416a02372/" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.instagram.com/abhiii_925/" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://github.com/YourGitHubUsername" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/YourGitHubUsername" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.instagram.com/abhiii_925/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/abhishek-kundarapu-416a02372/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+            <p class="footer-text">
+                Built with <span class="heart">❤️</span> by Abhishek Kundarapu
+            </p>
+        </div>
+    </footer>
 
     <script>
-        (function () {
-            const themeSwitch = document.getElementById('themeSwitch');
-            const icon = document.getElementById('themeIcon');
-            const html = document.documentElement;
+        const themeSwitch = document.getElementById('theme-switch');
+        const html = document.documentElement;
+        const icon = themeSwitch.querySelector('i');
 
-            function updateIcon(theme) {
-                if (theme === 'light') {
-                    icon.textContent = '☀️';
-                } else {
-                    icon.textContent = '🌙';
-                }
-            }
+        function updateIcon(theme) {
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
 
-            // Apply saved user preference if present
-            const saved = localStorage.getItem('theme');
-            if (saved) {
-                html.setAttribute('data-theme', saved);
-                updateIcon(saved);
-            } else {
-                // default is dark (already set on <html>)
-                updateIcon(html.getAttribute('data-theme') || 'dark');
-            }
+        // Check for saved user preference, if any, on load of the website
+        const userTheme = localStorage.getItem('theme');
+        if (userTheme) {
+            html.setAttribute('data-theme', userTheme);
+            updateIcon(userTheme);
+        }
 
-            themeSwitch.addEventListener('click', function () {
-                const current = html.getAttribute('data-theme') || 'dark';
-                const next = current === 'dark' ? 'light' : 'dark';
-                html.setAttribute('data-theme', next);
-                localStorage.setItem('theme', next);
-                updateIcon(next);
-            });
-        })();
+        themeSwitch.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
     </script>
 </body>
 </html>
